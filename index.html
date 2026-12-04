@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de estadísticas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, honest product page for a personal tool
+   IDEA: the dashboard itself, shown as the hero picture
+   PICTURE: a drawn panel with two counters and a rising line, one for each platform
+   COLOUR and TYPE: plum-black ground, white, rose accent, dusk support; Inter Tight + Inter
+   LAYOUT: title and short copy, picture below on narrow / beside on wide, then three facts, footer links */
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#ffffff;--mute:#c9bcd6;--rose:#ff8fa3;--dusk:#8f7aa8;--card:#24162b;--line:#3a2844}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font:300 clamp(36px,6vw,56px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 16px;text-wrap:balance}
+.lead{color:var(--mute);font-size:17px;max-width:34em;margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 30px 60px -30px #000}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.stat{background:var(--bg);border-radius:10px;padding:14px}
+.stat small{display:block;color:var(--mute);font-size:13px}
+.stat b{font:600 clamp(22px,3vw,30px)/1.2 "Inter Tight",Inter,sans-serif;white-space:nowrap}
+.fig{position:relative;height:180px;background:var(--bg);border-radius:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);border-top:1px solid var(--line)}
+h2{font:600 19px/1.3 Inter,sans-serif;margin:0 0 6px}
+.facts p{color:var(--mute);margin:0}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{color:var(--ink);text-underline-offset:3px;padding:10px 0;display:inline-block}
+footer a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media(max-width:800px){.hero,.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Tus Shorts y tus TikToks, en un solo panel</h1>
+    <p class="lead">Panel de estadísticas es una herramienta personal que reúne las visualizaciones, los likes, los comentarios y los seguidores de un canal de YouTube y una cuenta de TikTok, y los actualiza cada pocos minutos en el ordenador de su propietario.</p>
+  </div>
+  <div class="panel" aria-label="Ejemplo del panel">
+    <div class="stats">
+      <div class="stat"><small>YouTube Shorts · visualizaciones hoy</small><b>12.480</b></div>
+      <div class="stat"><small>TikTok · visualizaciones hoy</small><b>9.215</b></div>
+    </div>
+    <div class="fig"><svg id="chart" role="img" aria-label="Visualizaciones por hora en YouTube y TikTok"></svg></div>
+    <div class="key"><span><i style="background:var(--rose)"></i>YouTube Shorts</span><span><i style="background:var(--dusk)"></i>TikTok</span></div>
+    <p class="note">Imagen de ejemplo con cifras inventadas.</p>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap facts" style="padding-top:clamp(24px,3vw,40px)">
+  <div><h2>Solo tus cuentas</h2><p>Usa las API oficiales de TikTok y YouTube y solo lee las estadísticas de las cuentas de su propietario, con su autorización.</p></div>
+  <div><h2>Datos en tu PC</h2><p>Las cifras y los permisos de acceso se guardan en el ordenador del propietario. No se suben a ningún servidor ni se comparten.</p></div>
+  <div><h2>Uso personal</h2><p>No es un servicio abierto al público: no hay registro, ni anuncios, ni pagos.</p></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <nav>
+    <a href="terminos.html">Términos del servicio</a>
+    <a href="privacidad.html">Política de privacidad</a>
+  </nav>
+  <p lang="en">Stats Dashboard is a personal tool that shows the owner's own YouTube and TikTok statistics using the official APIs. Data stays on the owner's computer.</p>
+</div></footer>
+
+<script>
+{
+  const s = document.getElementById('chart');
+  const yt = [3,4,4,6,9,14,18,22,27,30,34,41];
+  const tt = [2,3,5,5,7,9,13,15,16,21,24,28];
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, p = 14, max = 44;
+    const x = i => p + i * (W - 2 * p) / (yt.length - 1);
+    const y = v => H - p - v * (H - 2 * p) / max;
+    const path = a => a.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    const area = a => path(a) + 'L' + x(a.length - 1) + ' ' + (H - p) + 'L' + x(0) + ' ' + (H - p) + 'Z';
+    const grid = [11, 22, 33].map(v => '<line x1="' + p + '" x2="' + (W - p) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#3a2844"/>').join('');
+    s.innerHTML = '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fa3" stop-opacity=".35"/><stop offset="1" stop-color="#ff8fa3" stop-opacity="0"/></linearGradient></defs>' +
+      grid +
+      '<path d="' + area(yt) + '" fill="url(#g)"/>' +
+      '<path d="' + path(tt) + '" fill="none" stroke="#8f7aa8" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path d="' + path(yt) + '" fill="none" stroke="#ff8fa3" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<circle cx="' + x(yt.length - 1) + '" cy="' + y(yt[yt.length - 1]) + '" r="4.5" fill="#ff8fa3"/>';
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(s);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, plain memo, black on white
+   IDEA: a printed policy sheet
+   PICTURE: none; the text is the object
+   COLOUR and TYPE: white / ink, one rule grey; Inter
+   LAYOUT: one calm column, Spanish then English */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#e9eaec);--mute:light-dark(#5b6068,#a3a8b0);--rule:light-dark(#dfe1e5,#2c3036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.1;font-weight:600;margin:0 0 8px;text-wrap:balance}
+h2{font-size:19px;font-weight:600;margin:32px 0 8px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 24px}
+.lang{color:var(--mute);font-size:14px}
+.lang a{color:inherit}
+hr{border:0;border-top:1px solid var(--rule);margin:48px 0}
+ul{padding-left:1.2em}li{margin:4px 0}
+code{font-size:14px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<p class="lang"><a href="index.html">Panel de estadísticas</a> · <a href="#en">English version below</a></p>
+<h1>Política de privacidad</h1>
+<p class="meta">Panel de estadísticas · Última actualización: 4 de diciembre de 2026</p>
+
+<p>Esta aplicación es una herramienta privada que usa su propietario para consultar las estadísticas de su propia cuenta de TikTok y de su canal de YouTube. No está abierta al público ni tiene usuarios externos.</p>
+
+<h2>Qué datos se obtienen</h2>
+<p>Con la autorización del titular de la cuenta, la aplicación lee a través de la API de TikTok:</p>
+<ul>
+<li>Información básica del perfil: nombre visible y avatar (<code>user.info.basic</code>).</li>
+<li>Estadísticas del perfil: seguidores, seguidos, likes totales y número de vídeos (<code>user.info.stats</code>).</li>
+<li>Lista de vídeos públicos con sus métricas: visualizaciones, likes, comentarios y compartidos (<code>video.list</code>).</li>
+</ul>
+<p>No se accede a mensajes privados, contactos, datos de pago ni a información de otras personas.</p>
+
+<h2>Para qué se usan</h2>
+<p>Solo para mostrar esas estadísticas y su evolución en un panel que ve el propietario en su ordenador.</p>
+
+<h2>Dónde se guardan</h2>
+<p>Los datos y los tokens de acceso se guardan únicamente en el ordenador del propietario. No se suben a servidores de terceros.</p>
+
+<h2>Con quién se comparten</h2>
+<p>Con nadie. Los datos no se venden, no se ceden y no se usan con fines publicitarios.</p>
+
+<h2>Cómo retirar el acceso</h2>
+<p>El titular puede revocar el acceso en cualquier momento desde los ajustes de privacidad de TikTok, en el apartado de aplicaciones y servicios conectados. Al hacerlo, la aplicación deja de poder leer datos nuevos, y los datos guardados se pueden borrar eliminando la carpeta local de la aplicación.</p>
+
+<h2>Contacto</h2>
+<p>Para cualquier consulta sobre esta política, escribe por mensaje directo al perfil de TikTok del propietario de la aplicación.</p>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Privacy policy</h1>
+<p class="meta">Stats Dashboard · Last updated: December 4, 2026</p>
+
+<p>This application is a private tool used by its owner to view the statistics of their own TikTok account and YouTube channel. It is not open to the public and has no outside users.</p>
+
+<h2>Data collected</h2>
+<p>With the account holder's authorization, the application reads through the TikTok API:</p>
+<ul>
+<li>Basic profile information: display name and avatar (<code>user.info.basic</code>).</li>
+<li>Profile statistics: followers, following, total likes and video count (<code>user.info.stats</code>).</li>
+<li>A list of public videos with their metrics: views, likes, comments and shares (<code>video.list</code>).</li>
+</ul>
+<p>It does not access private messages, contacts, payment data or information about other people.</p>
+
+<h2>How data is used</h2>
+<p>Only to display those statistics and their history on a dashboard viewed by the owner on their own computer.</p>
+
+<h2>Where data is stored</h2>
+<p>Data and access tokens are stored only on the owner's computer. They are not uploaded to third-party servers.</p>
+
+<h2>Sharing</h2>
+<p>Data is not shared with anyone, not sold, and not used for advertising.</p>
+
+<h2>Revoking access</h2>
+<p>The account holder can revoke access at any time from TikTok's privacy settings, under connected apps and services. The application then stops reading new data, and stored data can be deleted by removing the application's local folder.</p>
+
+<h2>Contact</h2>
+<p>For questions about this policy, send a direct message to the application owner's TikTok profile.</p>
+</section>
+</main>
+</body>
+</html>
